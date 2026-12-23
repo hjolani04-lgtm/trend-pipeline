@@ -35,5 +35,15 @@ pipeline {
                 sh '/snap/bin/aws s3 cp jarstaging/com/satish/demo-workshop/2.1.2/demo-workshop-2.1.2.jar s3://hjolani-trend-artifacts/builds/$BUILD_NUMBER/ --region eu-north-1'
             }
         }
+                stage('Docker Image') {
+            environment {
+                REGISTRY = '174890129379.dkr.ecr.eu-north-1.amazonaws.com'
+            }
+            steps {
+                sh '/snap/bin/aws ecr get-login-password --region eu-north-1 | docker login --username AWS --password-stdin $REGISTRY'
+                sh 'docker build -t $REGISTRY/trend-pipeline:$BUILD_NUMBER .'
+                sh 'docker push $REGISTRY/trend-pipeline:$BUILD_NUMBER'
+            }
+        }
     }
 }
