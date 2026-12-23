@@ -34,7 +34,7 @@ public class RepositoryDetailsController {
 	public String getRepos() throws IOException {
 		GitHub github = new GitHubBuilder().build();
 		GHRepositorySearchBuilder builder = github.searchRepositories();
-		return "This is the sample DevOps Project";
+		return "احم احم هي المشروع جاهز";
 	}
 
 	@GetMapping("/trends")
