@@ -45,5 +45,12 @@ pipeline {
                 sh 'docker push $REGISTRY/trend-pipeline:$BUILD_NUMBER'
             }
         }
+                stage('Deploy') {
+            steps {
+                sh '/snap/bin/aws eks update-kubeconfig --region eu-north-1 --name trend-cluster'
+                sh '/snap/bin/kubectl set image deployment/trend-app trend-app=174890129379.dkr.ecr.eu-north-1.amazonaws.com/trend-pipeline:$BUILD_NUMBER'
+                sh '/snap/bin/kubectl rollout status deployment/trend-app --timeout=180s'
+            }
+        }
     }
 }
