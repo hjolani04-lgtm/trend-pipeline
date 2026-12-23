@@ -30,5 +30,10 @@ pipeline {
                 }
             }
         }
+        stage('Publish Jar') {
+            steps {
+                sh '/snap/bin/aws s3 cp jarstaging/com/satish/demo-workshop/2.1.2/demo-workshop-2.1.2.jar s3://hjolani-trend-artifacts/builds/$BUILD_NUMBER/ --region eu-north-1'
+            }
+        }
     }
 }
