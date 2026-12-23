@@ -1,3 +1,5 @@
-FROM openjdk:8
-ADD jarstaging/com/satish/demo-workshop/2.1.2/demo-workshop-2.1.2.jar sample_app.jar 
-ENTRYPOINT [ "java", "-jar", "sample_app.jar" ]
+FROM eclipse-temurin:8-jre
+COPY jarstaging/com/satish/demo-workshop/2.1.2/demo-workshop-2.1.2.jar /app/sample_app.jar
+USER 10001
+EXPOSE 8000
+ENTRYPOINT ["java", "-jar", "/app/sample_app.jar"]
